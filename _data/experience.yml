@@ -1,0 +1,17 @@
+# Experience list shown under the photo on the home page, newest first.
+#
+#   org      organisation name
+#   url      optional link on the name
+#   logo     square image in assets/images/logos/ (PNG, JPG or SVG, at least 96 px)
+#   role, period   shown on one line as "role · period"
+
+- org: "Adobe Research"
+  url: "https://research.adobe.com/"
+  logo: "/assets/images/logos/adobe.png"
+  role: "Research Intern"
+  period: "2026"
+
+- org: "Alibaba Tongyi Lab"
+  logo: "/assets/images/logos/tongyi.png"
+  role: "Research Intern"
+  period: "2025"

@@ -1,0 +1,48 @@
+# News, newest first. `text` and `sub` accept Markdown.
+# The home page shows the first 5 items; the rest sit behind "Show all news"
+# (change `news_shown` at the top of index.html to show more or fewer).
+
+- date: "2026-09"
+  text: "[Beyond Domains](https://arxiv.org/pdf/2606.17645) has been accepted to NeurIPS 2026."
+
+- date: "2026-05"
+  text: "Work as a research intern at Adobe Research."
+
+- date: "2026-04"
+  text: "[Branch-and-Browse](https://arxiv.org/pdf/2510.19838) has been accepted to ACL 2026."
+
+- date: "2026-01"
+  text: "[Mordal](https://arxiv.org/pdf/2502.00241) has been accepted to ICLR 2026."
+
+- date: "2026-01"
+  text: "[TetriServe](https://arxiv.org/pdf/2510.01565) has been accepted to ASPLOS 2026."
+
+- date: "2026-01"
+  text: "Work as a graduate student instructor at UMich."
+  sub: "[CSE 585: Advanced Scalable Systems for Agentic AI](https://github.com/mosharaf/cse585/tree/w26)"
+
+- date: "2025-06"
+  text: "Work as a research intern at Alibaba Tongyi Lab."
+  sub: "[AgentScope 1.0: A Developer-Centric Framework for Building Agentic Applications](https://github.com/agentscope-ai/agentscope/)"
+
+- date: "2024-12"
+  text: "[FedFetch](https://www.cs.ubc.ca/~bestchai/papers/infocom25-fedfetch.pdf) has been accepted to INFOCOM 2025."
+
+- date: "2024-05"
+  text: "[Lotto](https://www.usenix.org/system/files/usenixsecurity24-jiang-zhifeng.pdf) has been accepted to USENIX Security 2024."
+
+- date: "2023-09"
+  text: "Starting my PhD at UMich!"
+
+- date: "2023-06"
+  text: "Work as a research assistant at HKUST, under the supervision of [Prof. Wei Wang](https://www.cse.ust.hk/~weiwa/)."
+
+- date: "2023-05"
+  text: "[FedAMD](https://arxiv.org/pdf/2206.05891.pdf) has been accepted to ICML 2023."
+
+- date: "2023-02"
+  text: "[GlueFL](https://arxiv.org/pdf/2212.01523.pdf) has been accepted to MLSys 2023."
+
+- date: "2022-07"
+  text: "Join our competition at NeurIPS 2022!"
+  sub: "[NL4Opt: Formulating Optimization Problems Based on Their Natural Language Descriptions](https://nl4opt.github.io/)"

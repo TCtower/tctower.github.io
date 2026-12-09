@@ -1,0 +1,15 @@
+# Research directions that group the "selected" papers on the home page.
+# A paper joins a group via `theme: <id>` in publications.yml.
+# icon: pointer | layers | share  (see _includes/icon.html)
+
+- id: agents
+  title: "Web & Computer-Use Agents"
+  icon: pointer
+
+- id: systems
+  title: "Multimodal & Generative AI Systems"
+  icon: layers
+
+- id: federated
+  title: "Federated Learning & Earlier Work"
+  icon: share

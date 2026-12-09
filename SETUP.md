@@ -13,7 +13,7 @@ This guide provides commands to set up a conda environment for running this Jeky
 
 ```bash
 # Create conda environment with Ruby (using conda-forge channel)
-conda create -n jekyll-env -c conda-forge ruby=3.1 nodejs -y
+conda create -n jekyll-env -c conda-forge ruby=3.1 -y
 ```
 
 ### 2. Activate the conda environment and fix PATH
@@ -56,23 +56,15 @@ gem install bundler
 cd /Users/shiqihe/Desktop/3_Project/tctower.github.io
 ```
 
-### 7. Create/Update Gemfile
+### 7. Check the Gemfile
 
-If the Gemfile doesn't exist or is incorrect, create one with the following content:
+The Gemfile in the repository only needs the `github-pages` gem, which pins Jekyll and its plugins to the versions GitHub Pages runs. If it is missing, create it:
 
 ```bash
 cat > Gemfile << 'EOF'
 source "https://rubygems.org"
 
 gem "github-pages", group: :jekyll_plugins
-gem "jekyll-include-cache", group: :jekyll_plugins
-
-group :jekyll_plugins do
-  gem "jekyll-paginate"
-  gem "jekyll-sitemap"
-  gem "jekyll-gist"
-  gem "jekyll-feed"
-end
 EOF
 ```
 
@@ -82,13 +74,7 @@ EOF
 bundle install
 ```
 
-### 9. (Optional) Install Node.js dependencies (for JavaScript minification)
-
-```bash
-npm install
-```
-
-### 10. Run the Jekyll development server
+### 9. Run the Jekyll development server
 
 ```bash
 bundle exec jekyll serve
@@ -96,7 +82,7 @@ bundle exec jekyll serve
 
 The site will be available at `http://localhost:4000`
 
-### 11. (Optional) Run with live reload and watch for changes
+### 10. (Optional) Run with live reload and watch for changes
 
 ```bash
 bundle exec jekyll serve --livereload

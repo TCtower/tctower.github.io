@@ -1,25 +1,63 @@
-<meta charset="utf-8">
+{%- assign a = site.author -%}
+{%- if page.url == "/" -%}
+  {%- assign full_title = site.title | append: " | " | append: site.tagline -%}
+{%- else -%}
+  {%- assign full_title = page.title | append: " | " | append: site.title -%}
+{%- endif -%}
+{%- assign desc = page.description | default: site.description | strip_newlines | strip -%}
+{%- assign home_url = "/" | absolute_url -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ desc | escape }}">
+  <meta name="author" content="{{ a.name | escape }}">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if site.google_site_verification and site.google_site_verification != "" %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {%- endif %}
 
-{% include seo.html %}
+  <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ a.avatar | absolute_url }}">
+  <meta name="twitter:card" content="summary">
 
-{% unless site.atom_feed.hide %}
-  <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
-{% endunless %}
+  <link rel="icon" type="image/png" href="{{ '/assets/images/solid.png' | relative_url }}">
+  {%- comment %} Apply a saved dark-mode choice before the first paint. Light is the default. {% endcomment %}
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {%- if page.url == "/" %}
 
-<!-- https://t.co/dKP3o1e -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css"></noscript>
-
-{% if site.head_scripts %}
-  {% for script in site.head_scripts %}
-    <script src="{{ script | relative_url }}"></script>
-  {% endfor %}
-{% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ home_url }}#website",
+        "url": "{{ home_url }}",
+        "name": {{ site.title | jsonify }},
+        "description": {{ desc | jsonify }},
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ home_url }}#person",
+        "name": {{ a.name | jsonify }},
+        "alternateName": {{ a.handle | jsonify }},
+        "url": "{{ home_url }}",
+        "image": "{{ a.avatar | absolute_url }}",
+        "jobTitle": {{ a.job_title | default: a.position | jsonify }},
+        "description": {{ desc | jsonify }},
+        "affiliation": { "@type": "CollegeOrUniversity", "name": {{ a.affiliation | jsonify }}, "url": {{ a.affiliation_url | jsonify }} },
+        "alumniOf": {{ a.alumni_of | jsonify }},
+        "knowsAbout": {{ a.interests | jsonify }},
+        "sameAs": {{ a.links | map: "url" | jsonify }}
+      }
+    ]
+  }
+  </script>
+  {%- endif %}

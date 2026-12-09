@@ -1,0 +1,27 @@
+{%- comment -%}
+  One publication card.
+  Usage: {% include pub.html pub=pub level="h3" %}   (level = heading tag for the title)
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign tag = include.level | default: "h3" -%}
+{%- capture me -%}<strong class="me">{{ site.author.name }}</strong>{%- endcapture -%}
+<article class="pub" id="{{ pub.key }}">
+  <p class="pub-meta">
+    <span class="venue{% if pub.preprint %} venue--preprint{% endif %}"{% if pub.venue_full %} title="{{ pub.venue_full | escape }}"{% endif %}>{{ pub.venue }}</span>
+  </p>
+  <{{ tag }} class="pub-title">{{ pub.title }}</{{ tag }}>
+  {%- if pub.authors %}
+  <p class="pub-authors">{{ pub.authors | replace: site.author.name, me }}{% if pub.note %} <span class="pub-note">({{ pub.note }})</span>{% endif %}</p>
+  {%- endif %}
+  {%- if pub.tldr %}
+  <p class="pub-tldr">{{ pub.tldr }}</p>
+  {%- endif %}
+  {%- if pub.links %}
+  <ul class="pub-links">
+    {%- for l in pub.links %}
+    {%- assign ic = l.icon | default: l.label %}
+    <li><a class="chip" href="{{ l.url }}">{% include icon.html name=ic %}{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</article>

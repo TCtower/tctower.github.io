@@ -1,58 +1,18 @@
 ---
-title: "Musics"
+layout: page
+title: "Music"
 permalink: /musics/
-layout: single
-toc: false
-author_profile: true
-toc_label: "Contents"
-toc_icon: "cog"
+description: "The classical music Shiqi He listens to most: favorite composers and most played pieces."
 ---
-<style type="text/css">
 
-body{ /* Normal  */
-      font-size: 17px;
-  }
-
-.author__avatar{
-    padding-left:10%;
-    padding-right:10%;
-}
-
-.author__content{
-    text-align: center;
-
-}
-
-.author__avatar img{
-    max-width:100%;
-}
-
-.author__urls{
-    padding-left: 15%;
-}
-
-.page__content p {
-    margin-top: 1.5em;
-    margin-bottom: 1.5em;
-}
-
-.page{
-    padding-right: 5%;
-}
-
-table{
-    padding-left:12%;
-}
-</style>
-
-I am a fan of classical music. My favoriate composer is [Franz Schubert](https://www.wikiwand.com/en/Franz_Schubert).
+I am a fan of classical music. My favorite composer is [Franz Schubert](https://www.wikiwand.com/en/Franz_Schubert).
 
 > “The essence of the beautiful is unity in variety.” - Felix Mendelssohn
 
-## Most Played Pieces 
+## Most Played Pieces
 
-| Rank | Name      | Composer    | Number of plays     |
-|    :----:   | :---        |   :----:   |   :----:   |
+| Rank | Name | Composer | Number of plays |
+| :----: | :--- | :----: | :----: |
 | 1  | Piano Concerto in G: II. Adagio assai                             | Maurice Ravel         | 529 |
 | 2  | Nocturne in E minor, Op. posth. 72                                | Frédéric Chopin       | 316 |
 | 3  | Ballade No. 4 in F minor, Op. 52                                  | Frédéric Chopin       | 163 |
@@ -64,5 +24,4 @@ I am a fan of classical music. My favoriate composer is [Franz Schubert](https:/
 | 9  | Concerto per Archi: III. Aria. Andante quasi adagio               | Nino Rota             | 98  |
 | 10 | Symphony No. 2 in E minor, Op. 27: III. Adagio                    | Sergei Rachmaninoff   | 96  |
 
-
-<sub><sup>Powered by NetEase Cloud Music<sub><sup>
+<p class="fine">Powered by NetEase Cloud Music</p>

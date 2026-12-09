@@ -1,0 +1,98 @@
+---
+layout: default
+title: Home
+redirect_from:
+  - /projects/
+---
+{%- assign a = site.author -%}
+{%- comment %} How many news items are visible before "Show all news". {% endcomment -%}
+{%- assign news_shown = 5 -%}
+
+<section id="about" class="container hero" aria-labelledby="name">
+  <div class="hero-photo">
+    <img src="{{ a.avatar | relative_url }}" alt="Portrait of {{ a.name }}" width="210" height="210">
+  </div>
+  <div class="hero-text">
+    <h1 id="name">{{ a.name }}</h1>
+    <ul class="hero-meta">
+      <li>{% include icon.html name="scholar" %}<span>{{ a.position }} @ <a href="{{ a.lab_url }}">{{ a.lab }}</a>, {{ a.affiliation }}</span></li>
+      <li>{% include icon.html name="pin" %}<span>{{ a.location }}</span></li>
+      <li>{% include icon.html name="mail" %}<a href="mailto:{{ a.email }}">{{ a.email_display }}</a></li>
+    </ul>
+    <div class="bio">
+      {%- capture about %}{% include about.md %}{% endcapture %}
+      {{ about | markdownify }}
+    </div>
+    <ul class="btn-row">
+      <li><a class="btn btn--primary" href="{{ a.cv | relative_url }}">{% include icon.html name="cv" %}CV</a></li>
+      {%- for l in a.links %}
+      <li><a class="btn" href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.icon %}{{ l.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- if site.data.experience %}
+  <section id="experience" class="hero-side" aria-labelledby="experience-h">
+    <h2 id="experience-h" class="side-title">Experience</h2>
+    <ul class="xp">
+      {%- for x in site.data.experience %}
+      <li class="xp-item">
+        {%- if x.logo %}
+        <img class="xp-logo" src="{{ x.logo | relative_url }}" alt="" width="32" height="32">
+        {%- endif %}
+        <div class="xp-text">
+          <span class="xp-org">{% if x.url %}<a href="{{ x.url }}">{{ x.org }}</a>{% else %}{{ x.org }}{% endif %}</span>
+          <span class="xp-detail">{{ x.role }}{% if x.period %} · {{ x.period }}{% endif %}</span>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</section>
+
+<section id="news" class="container section" aria-labelledby="news-h">
+  <div class="section-head">
+    <h2 id="news-h">News</h2>
+  </div>
+  <ul class="news" id="news-list">
+    {%- for n in site.data.news %}
+    <li{% if forloop.index > news_shown %} class="is-extra"{% endif %}>
+      <time datetime="{{ n.date }}">{{ n.date }}</time>
+      <div>
+        {{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+        {%- if n.sub %}
+        <span class="news-sub">{{ n.sub | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="more-row">
+    <button type="button" class="linklike" id="news-toggle" hidden aria-controls="news-list" aria-expanded="false" data-more="Show all news ↓" data-less="Show less ↑">Show all news ↓</button>
+  </p>
+</section>
+
+<section id="research" class="container section" aria-labelledby="research-h">
+  <div class="section-head">
+    <h2 id="research-h">Research &amp; Selected Publications</h2>
+  </div>
+  {%- for t in site.data.themes %}
+  {%- assign pubs = site.data.publications | where: "theme", t.id | where: "selected", true %}
+  {%- if pubs.size > 0 %}
+  <section class="theme" id="{{ t.id }}" aria-labelledby="{{ t.id }}-h">
+    <div class="theme-head">
+      <span class="theme-icon">{% include icon.html name=t.icon %}</span>
+      <h3 id="{{ t.id }}-h">{{ t.title }}</h3>
+    </div>
+    <div class="pub-list">
+      {%- for pub in pubs %}
+      {% include pub.html pub=pub level="h4" %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+  <p class="more-row">
+    <a href="{{ a.scholar }}">Full publication list on Google Scholar →</a>
+  </p>
+</section>

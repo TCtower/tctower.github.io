@@ -1,0 +1,176 @@
+# Papers shown on the home page, newest first. One entry per paper.
+# The complete list lives on Google Scholar; only entries with `selected: true` appear on the site.
+#
+#   key       unique id (becomes the #anchor of the card)
+#   title
+#   authors   plain string; your own name is highlighted automatically.
+#             Optional: leave it out when the list is too long to show (e.g. a technical report).
+#   venue     short badge text, e.g. "NeurIPS 2026"  (venue_full: optional hover tooltip)
+#   theme     agents | systems | federated   (see themes.yml)
+#   selected  true -> shown on the home page under its theme; without it the entry stays hidden
+#   preprint  true -> grey badge instead of the blue one
+#   note      optional, e.g. "* equal contribution"
+#   tldr      optional; ONE short line, at most ~90 characters
+#   links     list of { label, url }. Labels PDF / arXiv / Code / Project / Docs
+#             get their own icon; add `icon: book` for proceedings pages.
+
+- key: browsa
+  title: "BrowSA: Semantic Aware Sparse Attention for Web Agents"
+  authors: "Jiaheng Lu, Shiqi He, Xian Wang, Xuting Liu, Zhuoming Chen, Chuyue Wang, Jiaming Liang, Haizhong Zheng, Linh Phan, Mosharaf Chowdhury, Beidi Chen, Vincent Liu"
+  venue: "arXiv Preprint"
+  theme: agents
+  selected: true
+  preprint: true
+
+- key: beyond-domains
+  title: "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns"
+  authors: "Shiqi He, Yue Cui, Feijie Wu, Xinyu Ma, Jiaheng Lu, Yaliang Li, Bolin Ding, Mosharaf Chowdhury"
+  venue: "NeurIPS 2026"
+  venue_full: "Conference on Neural Information Processing Systems"
+  theme: agents
+  selected: true
+  tldr: "Reuses web skills across unseen sites by retrieving them via page-layout similarity."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2606.17645" }
+    - { label: "Code", url: "https://github.com/SymbioticLab/SkillMigrator" }
+    - { label: "NeurIPS", url: "https://neurips.cc/virtual/2026/poster/152827", icon: book }
+
+- key: branch-and-browse
+  title: "Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory"
+  authors: "Shiqi He, Yue Cui, Xinyu Ma, Yaliang Li, Bolin Ding, Mosharaf Chowdhury"
+  venue: "ACL 2026"
+  venue_full: "Annual Meeting of the Association for Computational Linguistics"
+  theme: agents
+  selected: true
+  tldr: "Tree-structured web exploration with web-state replay and a shared page action memory."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2510.19838" }
+    - { label: "Code", url: "https://github.com/SymbioticLab/Branch-and-Browse" }
+    - { label: "ACL Anthology", url: "https://aclanthology.org/2026.acl-long.838/", icon: book }
+
+- key: tetriserve
+  title: "TetriServe: Efficiently Serving Mixed DiT Workloads"
+  authors: "Runyu Lu*, Shiqi He*, Wenxuan Tan, Shenggui Li, Ruofan Wu, Jeff J. Ma, Ang Chen, Mosharaf Chowdhury"
+  note: "* equal contribution"
+  venue: "ASPLOS 2026"
+  venue_full: "ACM International Conference on Architectural Support for Programming Languages and Operating Systems"
+  theme: systems
+  selected: true
+  tldr: "Deadline-aware DiT serving that adapts each request's sequence parallelism per step."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2510.01565" }
+    - { label: "Code", url: "https://github.com/DiT-Serving/TetriServe" }
+    - { label: "ACM DL", url: "https://doi.org/10.1145/3779212.3790233", icon: book }
+
+- key: mordal
+  title: "Mordal: Automated Pretrained Model Selection for Vision Language Models"
+  authors: "Shiqi He, Insu Jang, Mosharaf Chowdhury"
+  venue: "ICLR 2026"
+  venue_full: "International Conference on Learning Representations"
+  theme: systems
+  selected: true
+  tldr: "Finds the best vision language model for a task with fewer candidates and faster evaluation."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2502.00241" }
+    - { label: "Code", url: "https://github.com/SymbioticLab/Mordal" }
+    - { label: "OpenReview", url: "https://openreview.net/forum?id=ZQiO12xlJq", icon: book }
+
+- key: agentscope
+  title: "AgentScope 1.0: A Developer-Centric Framework for Building Agentic Applications"
+  venue: "Technical Report"
+  venue_full: "arXiv:2508.16279"
+  theme: agents
+  selected: true
+  preprint: true
+  tldr: "Unified interfaces, async ReAct agents, evaluation, and a runtime sandbox for agent apps."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2508.16279" }
+    - { label: "Code", url: "https://github.com/agentscope-ai/agentscope" }
+
+- key: fedfetch
+  title: "FedFetch: Faster Federated Learning with Adaptive Downstream Prefetching"
+  authors: "Qifan Yan, Andrew Liu, Shiqi He, Mathias Lécuyer, Ivan Beschastnikh"
+  venue: "INFOCOM 2025"
+  venue_full: "IEEE International Conference on Computer Communications"
+  theme: federated
+  tldr: "Clients prefetch model states rounds ahead, cutting download overhead in federated learning."
+  links:
+    - { label: "PDF", url: "https://www.cs.ubc.ca/~bestchai/papers/infocom25-fedfetch.pdf" }
+    - { label: "arXiv", url: "https://arxiv.org/abs/2504.15366" }
+    - { label: "Code", url: "https://github.com/DistributedML/FedFetch" }
+    - { label: "IEEE Xplore", url: "https://doi.org/10.1109/infocom55648.2025.11044717", icon: book }
+
+- key: lotto
+  title: "Lotto: Secure Participant Selection against Adversarial Servers in Federated Learning"
+  authors: "Zhifeng Jiang, Peng Ye, Shiqi He, Wei Wang, Ruichuan Chen, Bo Li"
+  venue: "USENIX Security 2024"
+  venue_full: "USENIX Security Symposium"
+  theme: federated
+  selected: true
+  tldr: "Verifiable randomness lets clients decide their own participation without trusting the server."
+  links:
+    - { label: "PDF", url: "https://www.usenix.org/system/files/usenixsecurity24-jiang-zhifeng.pdf" }
+    - { label: "arXiv", url: "https://arxiv.org/abs/2401.02880" }
+    - { label: "Code", url: "https://github.com/SamuelGong/Lotto" }
+    - { label: "USENIX", url: "https://www.usenix.org/conference/usenixsecurity24/presentation/jiang-zhifeng", icon: book }
+
+- key: fedamd
+  title: "Anchor Sampling for Federated Learning with Partial Client Participation"
+  authors: "Feijie Wu, Song Guo, Zhihao Qu, Shiqi He, Ziming Liu, Jing Gao"
+  venue: "ICML 2023"
+  venue_full: "International Conference on Machine Learning"
+  theme: federated
+  tldr: "FedAMD: large-batch anchor clients guide small-batch miner clients under partial participation."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2206.05891.pdf" }
+    - { label: "Code", url: "https://github.com/HarliWu/FedAMD" }
+    - { label: "PMLR", url: "https://proceedings.mlr.press/v202/wu23e.html", icon: book }
+
+- key: gluefl
+  title: "GlueFL: Reconciling Client Sampling and Model Masking for Bandwidth Efficient Federated Learning"
+  authors: "Shiqi He, Qifan Yan, Feijie Wu, Lanjun Wang, Mathias Lécuyer, Ivan Beschastnikh"
+  venue: "MLSys 2023"
+  venue_full: "Conference on Machine Learning and Systems"
+  theme: federated
+  selected: true
+  tldr: "Cuts download bandwidth by prioritizing recently used clients and bounding mask changes."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2212.01523" }
+    - { label: "Code", url: "https://github.com/TCtower/GlueFL" }
+    - { label: "MLSys", url: "https://proceedings.mlsys.org/paper_files/paper/2023/hash/da5efc7c4014940f21bcb7fdfd4efab1-Abstract-mlsys2023.html", icon: book }
+
+- key: nl4opt
+  title: "NL4Opt Competition: Formulating Optimization Problems Based on Their Natural Language Descriptions"
+  authors: "Rindranirina Ramamonjison, Timothy Yu, Raymond Li, Haley Li, Giuseppe Carenini, Bissan Ghaddar, Shiqi He, Mahdi Mostajabdaveh, Amin Banitalebi-Dehkordi, Zirui Zhou, Yong Zhang"
+  venue: "NeurIPS 2022 Competitions"
+  venue_full: "NeurIPS 2022 Competition Track"
+  theme: federated
+  selected: true
+  tldr: "Competition on formulating optimization problems from linear programming word problems."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2303.08233" }
+    - { label: "Project", url: "https://nl4opt.github.io/" }
+    - { label: "Code", url: "https://github.com/nl4opt/nl4opt-competition" }
+    - { label: "PMLR", url: "https://proceedings.mlr.press/v220/ramamonjison23a.html", icon: book }
+
+- key: signbit
+  title: "Sign Bit is Enough: A Learning Synchronization Framework for Multi-hop All-reduce with Ultimate Compression"
+  authors: "Feijie Wu*, Shiqi He*, Song Guo, Zhihao Qu, Haozhao Wang, Weihua Zhuang, Jie Zhang"
+  note: "* equal contribution"
+  venue: "DAC 2022"
+  venue_full: "ACM/IEEE Design Automation Conference"
+  theme: federated
+  tldr: "Marsit: sign-bit synchronization for multi-hop all-reduce that avoids cascading compression."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2204.06787.pdf" }
+    - { label: "ACM DL", url: "https://doi.org/10.1145/3489517.3530417", icon: book }
+
+- key: qprsgd
+  title: "On the Convergence of Quantized Parallel Restarted SGD for Serverless Learning"
+  authors: "Feijie Wu, Shiqi He, Yutong Yang, Haozhao Wang, Zhihao Qu, Song Guo"
+  venue: "arXiv:2004.09125"
+  theme: federated
+  preprint: true
+  tldr: "QPRSGD: local SGD updates plus quantization to cut communication in server-free training."
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2004.09125.pdf" }

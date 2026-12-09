@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name }} — home">
+      <img src="{{ '/assets/images/solid.png' | relative_url }}" alt="" width="20" height="20">
+      <span>{{ site.author.name }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- comment %} Dark-mode switch. Hidden until assets/js/main.js enables it. {% endcomment %}
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+      <span class="when-light">{% include icon.html name="moon" %}</span>
+      <span class="when-dark">{% include icon.html name="sun" %}</span>
+    </button>
+  </div>
+</header>
