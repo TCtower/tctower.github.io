@@ -7,7 +7,7 @@ tagline: "Agentic AI Systems · University of Michigan"
 description: >-
   Shiqi He is a PhD student in Computer Science and Engineering at the
   University of Michigan (SymbioticLab), working on efficient computer-use
-  agents, agentic AI systems, and multimodal agents.
+  agents and agent environments.
 url: "https://tctower.github.io"
 baseurl: ""
 lang: "en"
@@ -33,8 +33,7 @@ author:
   scholar: "https://scholar.google.com/citations?user=9eYlWYAAAAAJ&hl=en"
   interests:
     - "Efficient Computer-Use Agents"
-    - "Agentic AI Systems"
-    - "Multimodal Agents"
+    - "Agent Environments"
   alumni_of:      # finished degrees, for search engines only (not shown on the page)
     - "University of British Columbia"
     - "Hong Kong Polytechnic University"
