@@ -9,7 +9,7 @@ Almost everything is data. Edit the YAML, push, done.
 | To change…                         | Edit                                             |
 | ---------------------------------- | ------------------------------------------------ |
 | Bio paragraph                      | `_includes/about.md`                             |
-| Research interests                 | `_includes/about.md`, plus `tagline`, `description` and `author.interests` in `_config.yml` (page title and search snippet) |
+| Research interests                 | `_includes/about.md`, plus `description` and `author.interests` in `_config.yml` (search snippet) |
 | News                               | `_data/news.yml`                                 |
 | Papers on the home page            | `_data/publications.yml`                         |
 | Research directions that group papers | `_data/themes.yml`                            |

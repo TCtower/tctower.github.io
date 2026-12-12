@@ -3,7 +3,7 @@
 # Day-to-day content lives in _data/*.yml and _includes/about.md (see README).
 # ─────────────────────────────────────────────────────────────────────────────
 title: "Shiqi He"
-tagline: "Agentic AI Systems · University of Michigan"
+tagline: "University of Michigan"   # home page title is "<title> | <tagline>"
 description: >-
   Shiqi He is a PhD student in Computer Science and Engineering at the
   University of Michigan (SymbioticLab), working on efficient computer-use

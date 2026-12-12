@@ -3,7 +3,7 @@
 # (change `news_shown` at the top of index.html to show more or fewer).
 
 - date: "2026-09"
-  text: "[Beyond Domains](https://arxiv.org/pdf/2606.17645) has been accepted to NeurIPS 2026."
+  text: "[SkillMigrator](https://arxiv.org/pdf/2606.17645) has been accepted to NeurIPS 2026."
 
 - date: "2026-05"
   text: "Work as a research intern at Adobe Research."
