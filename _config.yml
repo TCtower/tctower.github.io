@@ -13,7 +13,8 @@ baseurl: ""
 lang: "en"
 motto: "明天总会不一样 日子更久长"
 
-# Paste the token from Google Search Console (HTML-tag method) to verify the site.
+# Google Search Console ownership is verified by google54b2d009e74d5fd1.html in
+# the site root: keep that file. This field is only for the HTML-tag method.
 google_site_verification: ""
 
 author:
@@ -65,6 +66,9 @@ plugins:
   - jekyll-redirect-from
 
 # Keep the CV out of sitemap.xml: its entry would carry the date of the last deploy.
+# The Search Console verification file is not a page either.
 defaults:
   - scope: { path: "assets/pdf" }
+    values: { sitemap: false }
+  - scope: { path: "google54b2d009e74d5fd1.html" }
     values: { sitemap: false }

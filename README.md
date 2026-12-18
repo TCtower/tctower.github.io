@@ -48,4 +48,4 @@ bundle exec jekyll serve
 
 ## SEO
 
-Each page has its own title, description and canonical URL; the home page carries schema.org `Person` JSON-LD; `sitemap.xml` and `robots.txt` are generated. To register the site with Google Search Console, paste the verification token into `google_site_verification` in `_config.yml`, then submit `https://tctower.github.io/sitemap.xml`.
+Each page has its own title, description and canonical URL; the home page carries schema.org `Person` JSON-LD; `sitemap.xml` and `robots.txt` are generated. Google Search Console ownership is verified by `google54b2d009e74d5fd1.html` in the root: keep that file, Google re-checks it from time to time. To get a change into search results sooner, run URL Inspection on the home page in Search Console and click "Request indexing".
