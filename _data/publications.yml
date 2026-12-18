@@ -15,12 +15,12 @@
 #             get their own icon; add `icon: book` for proceedings pages.
 
 - key: browsa
-  title: "BrowSA: Semantic Aware Sparse Attention for Web Agents"
+  title: "BrowSA: Semantic Aware Sparse Attention for Web Agents with KV cache packing"
   authors: "Jiaheng Lu, Shiqi He, Xian Wang, Xuting Liu, Zhuoming Chen, Chuyue Wang, Jiaming Liang, Haizhong Zheng, Linh Phan, Mosharaf Chowdhury, Beidi Chen, Vincent Liu"
-  venue: "arXiv Preprint"
+  venue: "ICLR 2027"
+  venue_full: "International Conference on Learning Representations"
   theme: agents
   selected: true
-  preprint: true
 
 - key: beyond-domains
   title: "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns"

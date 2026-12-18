@@ -2,6 +2,9 @@
 # The home page shows the first 5 items; the rest sit behind "Show all news"
 # (change `news_shown` at the top of index.html to show more or fewer).
 
+- date: "2026-12"
+  text: "BrowSA has been accepted to ICLR 2027."
+
 - date: "2026-09"
   text: "[SkillMigrator](https://arxiv.org/pdf/2606.17645) has been accepted to NeurIPS 2026."
 
